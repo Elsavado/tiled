@@ -39,9 +39,10 @@ public:
 public slots:
     void openFile();
     void saveFile();
+    void resizeMap();
 
 private:
-    Ui::MainWindowClass ui;
+    Ui::MainWindowClass mUi;
 };
 
 } // namespace Internal
