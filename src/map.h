@@ -24,6 +24,8 @@
 
 namespace Tiled {
 
+class Layer;
+
 /**
  * A tile map.
  */
@@ -42,22 +44,32 @@ class Map {
         /**
          * Returns the width of this map.
          */
-        int getWidth() const { return mWidth; }
+        int width() const { return mWidth; }
 
         /**
          * Returns the height of this map.
          */
-        int getHeight() const { return mHeight; }
+        int height() const { return mHeight; }
 
         /**
          * Returns the tile width of this map.
          */
-        int getTileWidth() const { return mTileWidth; }
+        int tileWidth() const { return mTileWidth; }
 
         /**
          * Returns the tile height used by this map.
          */
-        int getTileHeight() const { return mTileHeight; }
+        int tileHeight() const { return mTileHeight; }
+
+        /**
+         * Adds a layer to this map.
+         */
+        void addLayer(Layer *layer);
+
+        /**
+         * Adds a layer to this map, inserting it at the given index.
+         */
+        void insertLayer(int index, Layer *layer);
 
     private:
         int mWidth;
@@ -67,7 +79,7 @@ class Map {
         int mMaxTileHeight;
 };
 
-}
+} // namespace Tiled
 
 #endif // MAP_H
 
