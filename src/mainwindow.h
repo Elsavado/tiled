@@ -36,10 +36,11 @@ public:
     MainWindow(QWidget *parent = 0, Qt::WFlags flags = 0);
     ~MainWindow();
 
-public slots:
+private slots:
     void openFile();
     void saveFile();
     void resizeMap();
+    void aboutTiled();
 
 private:
     Ui::MainWindowClass mUi;
