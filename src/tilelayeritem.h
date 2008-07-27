@@ -26,7 +26,7 @@
 
 namespace Tiled {
 
-class Layer;
+class TileLayer;
 
 namespace Internal {
 
@@ -39,9 +39,9 @@ class TileLayerItem : public QGraphicsItem
         /**
          * Constructor.
          *
-         * @param layer the layer to be displayed
+         * @param layer the tile layer to be displayed
          */
-        TileLayerItem(Layer *layer);
+        TileLayerItem(TileLayer *layer);
 
         // QGraphicsView
         QRectF boundingRect() const;
@@ -50,7 +50,7 @@ class TileLayerItem : public QGraphicsItem
                    QWidget *widget = 0);
 
     private:
-        Layer *mLayer;
+        TileLayer *mLayer;
 };
 
 } // namespace Internal
