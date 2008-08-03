@@ -20,6 +20,7 @@
  */
 
 #include "tilelayer.h"
+#include "tile.h"
 
 using namespace Tiled;
 
@@ -31,16 +32,16 @@ TileLayer::TileLayer(const QString &name, int x, int y, int width, int height,
 {
 }
 
-const QPixmap& TileLayer::tileAt(int x, int y) const
+Tile* TileLayer::tileAt(int x, int y) const
 {
     return mTiles.at(x + y * mWidth);
 }
 
-void TileLayer::setTile(int x, int y, const QPixmap &img)
+void TileLayer::setTile(int x, int y, Tile *tile)
 {
-    if (img.height() > mMaxTileHeight)
-        mMaxTileHeight = img.height();
+    if (tile && tile->height() > mMaxTileHeight)
+        mMaxTileHeight = tile->height();
 
-    mTiles[x + y * mWidth] = img;
+    mTiles[x + y * mWidth] = tile;
 }
 
