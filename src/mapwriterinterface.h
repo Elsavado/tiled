@@ -22,16 +22,35 @@
 #ifndef MAPWRITERINTERFACE_H
 #define MAPWRITERINTERFACE_H
 
+class QString;
+
 namespace Tiled {
+
+class Map;
 
 class MapWriterInterface
 {
 public:
     virtual ~MapWriterInterface() {}
 
-    virtual void write(const QString &fileName) = 0;
+    /**
+     * Writes the given map to the given file name.
+     *
+     * @return <code>true</code> on success, <code>false</code> when an error
+     *         occurred. The error can be retrieved by errorString().
+     */
+    virtual bool write(const Map *map, const QString &fileName) = 0;
 
+    /**
+     * Returns the name of this map writer.
+     */
     virtual QString name() const = 0;
+
+    /**
+     * Returns the error to be shown to the user if an error occured while
+     * trying to write a map.
+     */
+    virtual QString errorString() const = 0;
 };
 
 } // namespace Tiled
