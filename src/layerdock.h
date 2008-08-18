@@ -24,6 +24,8 @@
 
 #include <QDockWidget>
 
+class QUndoStack;
+
 namespace Tiled {
 
 class Map;
@@ -41,7 +43,7 @@ class LayerDock : public QDockWidget
         /**
          * Constructor.
          */
-        LayerDock(QWidget *parent = 0);
+        LayerDock(QUndoStack *undoStack, QWidget *parent = 0);
 
         /**
          * Sets the map for which the layers should be displayed.

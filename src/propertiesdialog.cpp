@@ -22,12 +22,17 @@
 #include "propertiesdialog.h"
 #include "ui_propertiesdialog.h"
 
+#include "changeproperties.h"
 #include "propertiesmodel.h"
+
+#include <QUndoStack>
 
 using namespace Tiled::Internal;
 
-PropertiesDialog::PropertiesDialog(QWidget *parent):
-    QDialog(parent)
+PropertiesDialog::PropertiesDialog(QUndoStack *undoStack, QWidget *parent):
+    QDialog(parent),
+    mUndoStack(undoStack),
+    mProperties(0)
 {
     mUi = new Ui::PropertiesDialog;
     mUi->setupUi(this);
@@ -36,8 +41,19 @@ PropertiesDialog::PropertiesDialog(QWidget *parent):
     mUi->propertiesView->setModel(mModel);
 }
 
-void PropertiesDialog::setProperties(QMap<QString, QString> properties)
+void PropertiesDialog::setProperties(QMap<QString, QString> *properties)
 {
-    mModel->setProperties(properties);
+    mProperties = properties;
+    mModel->setProperties(*properties);
+}
+
+void PropertiesDialog::accept()
+{
+    const QMap<QString, QString> &properties = mModel->properties();
+    if (mProperties && *mProperties != properties) {
+        mUndoStack->push(new ChangeProperties(mProperties,
+                                              properties));
+    }
+    QDialog::accept();
 }
 
