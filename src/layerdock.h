@@ -29,12 +29,9 @@ class QTreeView;
 class QUndoStack;
 
 namespace Tiled {
-
-class Map;
-
 namespace Internal {
 
-class LayerTableModel;
+class MapDocument;
 
 /**
  * The dock widget that displays the map layers.
@@ -52,34 +49,14 @@ public:
     /**
      * Sets the map for which the layers should be displayed.
      */
-    void setMap(Map *map);
-
-    /**
-     * Sets the current layer to the given index.
-     */
-    void setCurrentLayer(int index);
-
-    /**
-     * Returns the index of the currently selected layer.
-     */
-    int currentLayer() const;
-
-    /**
-     * Returns the layer model.
-     */
-    LayerTableModel *layerModel() const { return mLayerTableModel; }
-
-signals:
-    /**
-     * Emitted when the current layer changes.
-     */
-    void currentLayerChanged(int index);
+    void setMapDocument(MapDocument *mapDocument);
 
 private slots:
     void currentRowChanged(const QModelIndex &index);
+    void currentLayerChanged(int index);
 
 private:
-    LayerTableModel *mLayerTableModel;
+    MapDocument *mMapDocument;
     QTreeView *mLayerView;
 };
 
