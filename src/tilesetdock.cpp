@@ -21,6 +21,8 @@
 
 #include "tilesetdock.h"
 
+#include "tilesetview.h"
+
 using namespace Tiled::Internal;
 
 
@@ -36,21 +38,5 @@ TilesetDock::TilesetDock(QWidget *parent):
 void TilesetDock::setMapDocument(MapDocument *mapDocument)
 {
     mTilesetView->setMapDocument(mapDocument);
-}
-
-
-TilesetView::TilesetView(QWidget *parent):
-    QWidget(parent),
-    mMapDocument(0)
-{
-}
-
-QSize TilesetView::sizeHint() const
-{
-    return QSize(130, 100);
-}
-
-void TilesetView::setMapDocument(MapDocument *mapDocument)
-{
 }
 

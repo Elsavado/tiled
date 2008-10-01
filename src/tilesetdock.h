@@ -50,20 +50,6 @@ private:
     TilesetView *mTilesetView;
 };
 
-class TilesetView : public QWidget
-{
-    Q_OBJECT
-
-public:
-    TilesetView(QWidget *parent = 0);
-
-    QSize sizeHint() const;
-    void setMapDocument(MapDocument *mapDocument);
-
-private:
-    MapDocument *mMapDocument;
-};
-
 } // namespace Internal
 } // namespace Tiled
 
