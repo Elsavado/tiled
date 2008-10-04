@@ -43,7 +43,7 @@ public:
      */
     TileLayerItem(TileLayer *layer);
 
-    // QGraphicsView
+    // QGraphicsItem
     QRectF boundingRect() const;
     void paint(QPainter *painter,
                const QStyleOptionGraphicsItem *option,
