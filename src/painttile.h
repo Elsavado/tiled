@@ -48,7 +48,8 @@ public:
      * @param y           the y position of the tile to edit
      * @param tile        the new tile for this position
      */
-    PaintTile(MapDocument *mapDocument, int layer, int x, int y, Tile *tile);
+    PaintTile(MapDocument *mapDocument, TileLayer *layer,
+              int x, int y, Tile *tile);
 
     void undo();
     void redo();

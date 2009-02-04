@@ -20,27 +20,26 @@
  */
 
 #include "painttile.h"
+
 #include "map.h"
 #include "mapdocument.h"
 #include "tilelayer.h"
+#include "tilepainter.h"
 
 using namespace Tiled;
 using namespace Tiled::Internal;
 
 PaintTile::PaintTile(MapDocument *mapDocument,
-                     int layer,
+                     TileLayer *layer,
                      int x,
                      int y,
                      Tile *tile):
     mMapDocument(mapDocument),
+    mLayer(layer),
     mX(x),
     mY(y),
     mTile(tile)
 {
-    Map *map = mMapDocument->map();
-    mLayer = dynamic_cast<TileLayer*>(map->layers().at(layer));
-    Q_ASSERT(mLayer);  // TODO: Probably this class should take a TileLayer*
-
     setText(QObject::tr("Paint Tile"));
 }
 
@@ -56,9 +55,10 @@ void PaintTile::redo()
 
 void PaintTile::swapTile()
 {
-    // TODO: Use an API that allows update events to be sent
-    Tile *prevTile = mLayer->tileAt(mX, mY);
-    mLayer->setTile(mX, mY, mTile);
+    TilePainter p(mMapDocument, mLayer);
+
+    Tile *prevTile = p.tileAt(mX, mY);
+    p.setTile(mX, mY, mTile);
     mTile = prevTile;
 }
 
