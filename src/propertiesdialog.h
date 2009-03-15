@@ -39,11 +39,21 @@ class PropertiesModel;
 
 class PropertiesDialog : public QDialog
 {
+    Q_OBJECT
+    Q_DISABLE_COPY(PropertiesDialog)
+
 public:
     /**
      * Constructor.
+     *
+     * @param undoStack The undo stack to push changes onto.
      */
     PropertiesDialog(QUndoStack *undoStack, QWidget *parent = 0);
+
+    /**
+     * Destructor.
+     */
+    ~PropertiesDialog();
 
     /**
      * Sets the properties edited by this dialog.
