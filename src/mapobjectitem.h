@@ -30,6 +30,8 @@ class MapObject;
 
 namespace Internal {
 
+class ObjectGroupItem;
+
 /**
  * A graphics item displaying a map object.
  */
@@ -40,8 +42,9 @@ public:
      * Constructor.
      *
      * @param object the object to be displayed
+     * @param parent the item of the object group this object belongs to
      */
-    MapObjectItem(MapObject *object);
+    MapObjectItem(MapObject *object, ObjectGroupItem *parent);
 
     // QGraphicsItem
     QRectF boundingRect() const;
