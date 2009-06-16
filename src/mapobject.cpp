@@ -27,8 +27,7 @@ MapObject::MapObject(const QString &name, const QString &type,
                      int x, int y, int width, int height):
     mName(name),
     mPos(x, y),
-    mWidth(width),
-    mHeight(height),
+    mSize(width, height),
     mType(type),
     mObjectGroup(0)
 {
