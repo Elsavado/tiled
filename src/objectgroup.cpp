@@ -42,3 +42,9 @@ void ObjectGroup::addObject(MapObject *object)
     object->setObjectGroup(this);
 }
 
+void ObjectGroup::removeObject(MapObject *object)
+{
+    mObjects.removeOne(object);
+    object->setObjectGroup(0);
+}
+
