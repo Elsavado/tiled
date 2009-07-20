@@ -43,6 +43,7 @@ public:
     void setOldSize(const QSize &size);
 
     const QSize &newSize() const;
+    const QPoint &offset() const;
 
 private slots:
     void updateOffsetBounds(const QRect &bounds);
