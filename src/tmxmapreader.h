@@ -19,10 +19,10 @@
  * Place, Suite 330, Boston, MA 02111-1307, USA.
  */
 
-#include "mapwriterinterface.h"
+#include "mapreaderinterface.h"
 
-#ifndef XMLMAPWRITER_H
-#define XMLMAPWRITER_H
+#ifndef TMXMAPREADER_H
+#define TMXMAPREADER_H
 
 #include <QObject>
 #include <QString>
@@ -31,14 +31,14 @@ namespace Tiled {
 namespace Internal {
 
 /**
- * A writer for Tiled's .tmx map format.
+ * A reader for Tiled's .tmx map format.
  */
-class XmlMapWriter : public MapWriterInterface
+class TmxMapReader : public MapReaderInterface
 {
 public:
-    bool write(const Map *map, const QString &fileName);
+    Map *read(const QString &fileName);
 
-    QString name() const { return QObject::tr("XML map writer (*.tmx)"); }
+    QString name() const { return QObject::tr("XML map reader (*.tmx)"); }
 
     QString errorString() const { return mError; }
 
@@ -49,5 +49,5 @@ private:
 } // namespace Internal
 } // namespace Tiled
 
-#endif // MAPWRITERINTERFACE_H
+#endif // TMXMAPREADER_H
 
