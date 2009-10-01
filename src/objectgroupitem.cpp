@@ -38,6 +38,8 @@ ObjectGroupItem::ObjectGroupItem(ObjectGroup *objectGroup):
     const Map *map = objectGroup->map();
     setPos(objectGroup->x() * map->tileWidth(),
            objectGroup->y() * map->tileHeight());
+
+    setOpacity(objectGroup->opacity());
 }
 
 QRectF ObjectGroupItem::boundingRect() const
@@ -45,12 +47,9 @@ QRectF ObjectGroupItem::boundingRect() const
     return QRectF();
 }
 
-void ObjectGroupItem::paint(QPainter *painter,
-                            const QStyleOptionGraphicsItem *option,
-                            QWidget *widget)
+void ObjectGroupItem::paint(QPainter *,
+                            const QStyleOptionGraphicsItem *,
+                            QWidget *)
 {
-    Q_UNUSED(painter)
-    Q_UNUSED(option)
-    Q_UNUSED(widget)
 }
 
