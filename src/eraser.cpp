@@ -103,6 +103,7 @@ void Eraser::mouseMoveEvent(QGraphicsSceneMouseEvent *mouseEvent)
 void Eraser::mousePressEvent(QGraphicsSceneMouseEvent *mouseEvent)
 {
     if (mouseEvent->button() == Qt::LeftButton) {
+        mouseEvent->setAccepted(true);
         mErasing = true;
         doErase();
     }
@@ -110,8 +111,10 @@ void Eraser::mousePressEvent(QGraphicsSceneMouseEvent *mouseEvent)
 
 void Eraser::mouseReleaseEvent(QGraphicsSceneMouseEvent *mouseEvent)
 {
-    if (mouseEvent->button() == Qt::LeftButton)
+    if (mouseEvent->button() == Qt::LeftButton) {
+        mouseEvent->setAccepted(true);
         mErasing = false;
+    }
 }
 
 void Eraser::doErase()
