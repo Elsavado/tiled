@@ -39,6 +39,9 @@ public:
     void mousePressEvent(QGraphicsSceneMouseEvent *mouseEvent);
     void mouseReleaseEvent(QGraphicsSceneMouseEvent *mouseEvent);
 
+protected:
+    void updateStatusInfo();
+
 private:
     enum SelectionMode {
         Replace,
