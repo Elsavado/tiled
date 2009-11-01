@@ -43,34 +43,3 @@ void TileSelectionModel::setSelection(const QRegion &selection)
     }
 }
 
-void TileSelectionModel::selectAll()
-{
-    const Map *map = mMapDocument->map();
-    setSelection(QRect(0, 0, map->width(), map->height()));
-}
-
-void TileSelectionModel::selectNone()
-{
-    setSelection(QRegion());
-}
-
-void TileSelectionModel::addRect(const QRect &rect)
-{
-    setSelection(mSelection + rect);
-}
-
-void TileSelectionModel::subtractRect(const QRect &rect)
-{
-    setSelection(mSelection - rect);
-}
-
-void TileSelectionModel::intersectRect(const QRect &rect)
-{
-    setSelection(mSelection & rect);
-}
-
-void TileSelectionModel::xorRect(const QRect &rect)
-{
-    setSelection(mSelection ^ rect);
-}
-
