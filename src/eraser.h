@@ -44,7 +44,7 @@ public:
     void mouseReleased(const QPointF &pos, Qt::MouseButton button);
 
 private:
-    void doErase();
+    void doErase(bool mergeable);
 
     bool mErasing;
 };
