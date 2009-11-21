@@ -27,6 +27,10 @@
 namespace Tiled {
 namespace Internal {
 
+/**
+ * The orthogonal map renderer. This is the most basic map renderer,
+ * dealing with maps that use rectangular tiles.
+ */
 class OrthogonalRenderer : public MapRenderer
 {
 public:
@@ -35,6 +39,8 @@ public:
     QSize mapSize() const;
 
     QRect layerBoundingRect(const Layer *layer) const;
+
+    void drawGrid(QPainter *painter, const QRectF &rect);
 
     void drawTileLayer(QPainter *painter, const TileLayer *layer,
                        const QRectF &exposed = QRectF());
