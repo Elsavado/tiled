@@ -27,7 +27,8 @@
  */
 enum UndoCommands {
     Cmd_EraseTiles,
-    Cmd_PaintTileLayer
+    Cmd_PaintTileLayer,
+    Cmd_MoveTileset
 };
 
 #endif // UNDOCOMMANDS_H
