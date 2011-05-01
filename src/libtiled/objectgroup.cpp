@@ -171,6 +171,7 @@ ObjectGroup *ObjectGroup::initializeClone(ObjectGroup *clone) const
     Layer::initializeClone(clone);
     foreach (MapObject *object, mObjects)
         clone->addObject(object->clone());
+    clone->setColor(mColor);
     return clone;
 }
 
