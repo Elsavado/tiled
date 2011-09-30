@@ -1,3 +1,24 @@
+/*
+ * JSON Tiled Plugin
+ * Copyright 2011, Porfírio José Pereira Ribeiro <porfirioribeiro@gmail.com>
+ * Copyright 2011, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ *
+ * This file is part of Tiled.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along with
+ * this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
 #ifndef JSONPLUGIN_H
 #define JSONPLUGIN_H
 
@@ -5,43 +26,42 @@
 
 #include "mapwriterinterface.h"
 #include "mapreaderinterface.h"
-#include "map.h"
-
 
 #include <QObject>
-#include <QVariant>
-#include <QDir>
 
+namespace Tiled {
+class Map;
+}
 
-using namespace Tiled;
+namespace Json {
 
-const int FlippedHorizontallyFlag = 0x80000000;
-const int FlippedVerticallyFlag   = 0x40000000;
-
-Map *variantToMap(QVariantMap map, QDir mapDir=QDir());
-QVariantMap mapToVariant(const Map *map, QDir mapDir=QDir());
-
-class JSONSHARED_EXPORT JsonPlugin  : public QObject,
-        public MapWriterInterface,
-        public MapReaderInterface{
-public:
+class JSONSHARED_EXPORT JsonPlugin
+        : public QObject
+        , public Tiled::MapReaderInterface
+        , public Tiled::MapWriterInterface
+{
     Q_OBJECT
-    Q_INTERFACES(Tiled::MapWriterInterface Tiled::MapReaderInterface)
+    Q_INTERFACES(Tiled::MapReaderInterface Tiled::MapWriterInterface)
 
 public:
     JsonPlugin();
-    virtual ~JsonPlugin() {}
 
-    Map *read(const QString &fileName);
+    // MapReaderInterface
+    Tiled::Map *read(const QString &fileName);
     bool supportsFile(const QString &fileName) const;
+
     // MapWriterInterface
-    bool write(const Map *map, const QString &fileName);
+    bool write(const Tiled::Map *map, const QString &fileName);
+
+    // Both interfaces
     QString nameFilter() const;
     QString errorString() const;
 
 private:
     QString mError;
 };
+
+} // namespace Json
 
 #endif // JSONPLUGIN_H
 
