@@ -523,3 +523,10 @@ void MapDocument::deselectObjects(const QList<MapObject *> &objects)
         emit selectedObjectsChanged();
 }
 
+void MapDocument::setTilesetFilename(Tileset *tileset,
+                                     const QString &name)
+{
+    tileset->setFileName(name);
+    emit tilesetFilenameChanged(tileset);
+}
+
