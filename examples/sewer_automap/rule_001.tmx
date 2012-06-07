@@ -26,23 +26,4 @@
    eJxjYMAPeKG0DJRWIqAeBAAMkABM
   </data>
  </layer>
- <layer name="Output_Over" width="7" height="3">
-  <data encoding="base64" compression="zlib">
-   eJxjYKA+AAAAVAAB
-  </data>
- </layer>
- <layer name="Output_Over2" width="7" height="3">
-  <data encoding="base64" compression="zlib">
-   eJxjYKA+AAAAVAAB
-  </data>
- </layer>
- <objectgroup name="Output_Effect" width="7" height="3">
-  <object name="StinkingAcid" type="DMG" x="80" y="34">
-   <properties>
-    <property name="DamagePerSecond" value="1"/>
-    <property name="anotherValue" value=""/>
-   </properties>
-   <polygon points="0,0 8,-6 9,9 2,8"/>
-  </object>
- </objectgroup>
 </map>
