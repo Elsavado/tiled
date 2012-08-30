@@ -220,3 +220,16 @@ void Tileset::calculateTerrainDistances()
     } while (bNewConnections);
 }
 
+void Tileset::addTile(const QPixmap &image)
+{
+    detachExternalImage();
+    Tile *newTile = new Tile(image, tileCount(), this);
+    mTiles.append(newTile);
+}
+
+void Tileset::detachExternalImage()
+{
+    mFileName = QString();
+    mImageSource = QString();
+}
+
