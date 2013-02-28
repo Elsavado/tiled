@@ -43,8 +43,8 @@ public:
                     const QString &name,
                     const QString &type);
 
-    void undo();
-    void redo();
+    void undo() { swap(); }
+    void redo() { swap(); }
 
 private:
     void swap();
