@@ -42,16 +42,6 @@ ChangeMapObject::ChangeMapObject(MapDocument *mapDocument,
 {
 }
 
-void ChangeMapObject::undo()
-{
-    swap();
-}
-
-void ChangeMapObject::redo()
-{
-    swap();
-}
-
 void ChangeMapObject::swap()
 {
     const QString name = mMapObject->name();
