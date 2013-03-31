@@ -1,6 +1,6 @@
 /*
  * propertiesview.h
- * Copyright 2009, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ * Copyright 2009-2013, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
  *
  * This file is part of Tiled.
  *
@@ -32,7 +32,7 @@ namespace Internal {
 class PropertiesView : public QTreeView
 {
 public:
-    PropertiesView(QWidget *parent = 0);
+    explicit PropertiesView(QWidget *parent = 0);
 
 protected:
     void keyPressEvent(QKeyEvent *event);
