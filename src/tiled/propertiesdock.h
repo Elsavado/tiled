@@ -32,6 +32,7 @@ namespace Internal {
 class MapDocument;
 class PropertiesModel;
 class PropertiesView;
+class PropertyBrowser;
 
 class PropertiesDock : public QDockWidget
 {
@@ -40,20 +41,22 @@ class PropertiesDock : public QDockWidget
 public:
     explicit PropertiesDock(QWidget *parent = 0);
 
+public slots:
+    void bringToFront();
+
 protected:
     void changeEvent(QEvent *e);
 
 private slots:
     void mapDocumentChanged(MapDocument *mapDocument);
     void currentObjectChanged(Object *object);
-    void deleteSelectedProperties();
+    void deleteSelectedProperty();
 
 private:
     void retranslateUi();
 
     MapDocument *mMapDocument;
-    PropertiesModel *mPropertiesModel;
-    PropertiesView *mPropertiesView;
+    PropertyBrowser *mPropertyBrowser;
 };
 
 } // namespace Internal
