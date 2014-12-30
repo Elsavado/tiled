@@ -77,8 +77,3 @@ void CreateScalableObjectTool::mouseReleasedWhileCreatingObject(QGraphicsSceneMo
         finishNewMapObject();
 }
 
-void CreateScalableObjectTool::languageChanged(){
-    setName(tr("Insert Rectangle"));
-    setShortcut(QKeySequence(tr("R")));
-}
-
