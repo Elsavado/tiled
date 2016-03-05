@@ -29,14 +29,13 @@ class Tileset;
 
 namespace Internal {
 
-class MapDocument;
+class TilesetDocument;
 class TerrainModel;
 
 class RenameTerrain : public QUndoCommand
 {
 public:
-    RenameTerrain(MapDocument *mapDocument,
-                  Tileset *tileset,
+    RenameTerrain(TilesetDocument *tilesetDocument,
                   int terrainId,
                   const QString &newName);
 
