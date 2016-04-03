@@ -9,3 +9,11 @@ div.col-md-9 img {
     margin: 10px auto 10px auto;
 }
 
+.future h3 {
+    border-bottom: 2px solid rgb(255, 148, 90);
+    color: rgb(254, 89, 0);
+}
+.future a {
+    color: rgb(254, 89, 0);
+}
+
