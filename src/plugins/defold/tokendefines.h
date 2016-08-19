@@ -1,7 +1,7 @@
 /*
- * movabletabwidget.cpp
- * Copyright 2014, Sean Humeniuk <seanhumeniuk@gmail.com>
- * Copyright 2014, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ * Defold Tiled Plugin
+ * Copyright 2016, Nikita Razdobreev <exzo0mex@gmail.com>
+ * Copyright 2016, Thorbjørn Lindeijer <bjorn@lindeijer.nl>
  *
  * This file is part of Tiled.
  *
@@ -19,23 +19,31 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "movabletabwidget.h"
+#ifndef TOKENDEFINES_H
+#define TOKENDEFINES_H
 
-#include <QTabBar>
+static const char cell_t[] =
+"  cell {\n\
+    x: {{x}}\n\
+    y: {{y}}\n\
+    tile: {{tile}}\n\
+    h_flip: {{h_flip}}\n\
+    v_flip: {{v_flip}}\n\
+  }\n";
 
-using namespace Tiled;
-using namespace Tiled::Internal;
+static const char layer_t[] =
+"layers {\n\
+  id: \"{{id}}\"\n\
+  z: {{z}}\n\
+  is_visible: {{is_visible}}\n\
+{{cells}}\
+}\n";
 
-MovableTabWidget::MovableTabWidget(QWidget *parent)
-    : QTabWidget(parent)
-{
-    setMovable(true);
-    connect(tabBar(), SIGNAL(tabMoved(int,int)),
-            SIGNAL(tabMoved(int,int)));
-}
+static const char map_t[] =
+"tile_set: \"{{tile_set}}\"\n\
+{{layers}}\n\
+material: \"{{material}}\"\n\
+blend_mode: {{blend_mode}}\n";
 
-void MovableTabWidget::moveTab(int from, int to)
-{
-    tabBar()->moveTab(from, to);
-}
+#endif // TOKENDEFINES_H
 

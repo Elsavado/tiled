@@ -1,7 +1,6 @@
 /*
- * movabletabwidget.h
- * Copyright 2014, Sean Humeniuk <seanhumeniuk@gmail.com>
- * Copyright 2014, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ * clickablelabel.h
+ * Copyright 2016, Ava Brumfield <alturos@gmail.com>
  *
  * This file is part of Tiled.
  *
@@ -19,40 +18,34 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef MOVABLE_TAB_WIDGET_H
-#define MOVABLE_TAB_WIDGET_H
+#ifndef CLICKABLELABEL_H
+#define CLICKABLELABEL_H
 
-#include <QTabWidget>
+#include <QLabel>
 
 namespace Tiled {
 namespace Internal {
 
-/**
- * A QTabWidget that has movable tabs by default and forwards its QTabBar's
- * tabMoved signal.
- */
-class MovableTabWidget : public QTabWidget
+class ClickableLabel : public QLabel
 {
     Q_OBJECT
 
 public:
-    /**
-     * Constructor
-     */
-    explicit MovableTabWidget(QWidget *parent = nullptr);
-
-    void moveTab(int from, int to);
+    ClickableLabel(QWidget *parent = nullptr);
 
 signals:
-    /**
-     * Emitted when a tab is moved from index position \a from to
-     * index position \a to.
-     */
-    void tabMoved(int from, int to);
+    void mouseMoved(QMouseEvent *);
+    void mousePressed(QMouseEvent *);
+    void mouseReleased(QMouseEvent *);
+
+protected:
+    void mouseMoveEvent(QMouseEvent *) override;
+    void mousePressEvent(QMouseEvent *) override;
+    void mouseReleaseEvent(QMouseEvent *) override;
 };
 
-} // namespace Tiled::Internal
 } // namespace Tiled
+} // namespace Internal
 
-#endif // MOVABLE_TAB_WIDGET_H
+#endif // CLICKABLELABEL_H
 
