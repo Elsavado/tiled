@@ -1,6 +1,6 @@
 /*
- * tileanimationdriver.cpp
- * Copyright 2014, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ * maintoolbar.h
+ * Copyright 2016, Thorbjørn Lindeijer <bjorn@lindijer.nl>
  *
  * This file is part of Tiled.
  *
@@ -18,42 +18,45 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "tileanimationdriver.h"
+#ifndef TILED_INTERNAL_MAINTOOLBAR_H
+#define TILED_INTERNAL_MAINTOOLBAR_H
+
+#include <QToolBar>
+
+class QToolButton;
 
 namespace Tiled {
 namespace Internal {
 
-TileAnimationDriver::TileAnimationDriver(QObject *parent)
-    : QAbstractAnimation(parent)
-    , mLastTime(0)
+class CommandButton;
+class Document;
+
+class MainToolBar : public QToolBar
 {
-    setLoopCount(-1); // loop forever
-}
+public:
+    MainToolBar(QWidget *parent = nullptr);
 
-int TileAnimationDriver::duration() const
-{
-    return 1000;
-}
+protected:
+    void changeEvent(QEvent *event) override;
 
-void TileAnimationDriver::updateCurrentTime(int currentTime)
-{
-    int elapsed = currentTime - mLastTime;
-    if (elapsed < 0)
-        elapsed += 1000;
+private slots:
+    void onOrientationChanged(Qt::Orientation orientation);
 
-    mLastTime = currentTime;
+    void currentDocumentChanged(Document *document);
 
-    emit update(elapsed);
-}
+private:
+    void retranslateUi();
 
-void TileAnimationDriver::updateState(State newState, State oldState)
-{
-    Q_UNUSED(oldState)
-
-    if (newState == Stopped)
-        mLastTime = 0;
-}
+    QToolButton *mNewButton;
+    QAction *mOpenAction;
+    QAction *mSaveAction;
+    QAction *mUndoAction;
+    QAction *mRedoAction;
+    CommandButton *mCommandButton;
+};
 
 } // namespace Internal
 } // namespace Tiled
+
+#endif // TILED_INTERNAL_MAINTOOLBAR_H
 

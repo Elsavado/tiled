@@ -1,6 +1,6 @@
 /*
- * movetileset.h
- * Copyright 2010, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ * id.h
+ * Copyright 2016, Thorbjørn Lindeijer <bjorn@lindeijer.nl>
  *
  * This file is part of Tiled.
  *
@@ -18,40 +18,38 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef MOVETILESET_H
-#define MOVETILESET_H
+#ifndef ID_H
+#define ID_H
 
-#include "undocommands.h"
-
-#include <QUndoCommand>
+#include <QLatin1String>
 
 namespace Tiled {
 namespace Internal {
 
-class MapDocument;
-
-/**
- * An undo command for moving a tileset from one place to another.
- */
-class MoveTileset : public QUndoCommand
+class Id
 {
 public:
-    MoveTileset(MapDocument *mapDocument, int from, int to);
+    Id(const char *name);
 
-    void undo() override;
-    void redo() override;
+    QByteArray name() const;
 
-    int id() const override { return Cmd_MoveTileset; }
-    bool mergeWith(const QUndoCommand *other) override;
+    bool operator==(Id id) const { return mId == id.mId; }
+    bool operator!=(Id id) const { return mId != id.mId; }
 
 private:
-    MapDocument *mMapDocument;
-    int mFrom;
-    int mTo;
+    uint mId;
+
+    friend uint qHash(Id id);
 };
+
+
+inline uint qHash(Id id)
+{
+    return id.mId;
+}
 
 } // namespace Internal
 } // namespace Tiled
 
-#endif // MOVETILESET_H
+#endif // ID_H
 

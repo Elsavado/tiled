@@ -1,6 +1,6 @@
 /*
- * tileanimationdriver.h
- * Copyright 2014, Thorbjørn Lindeijer <thorbjorn@lindeijer.nl>
+ * actionmanager.h
+ * Copyright 2016, Thorbjørn Lindeijer <bjorn@lindeijer.nl>
  *
  * This file is part of Tiled.
  *
@@ -18,43 +18,44 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TILED_INTERNAL_TILEANIMATIONDRIVER_H
-#define TILED_INTERNAL_TILEANIMATIONDRIVER_H
+#ifndef TILED_INTERNAL_ACTIONMANAGER_H
+#define TILED_INTERNAL_ACTIONMANAGER_H
 
-#include <QAbstractAnimation>
+#include "id.h"
+
+#include <QObject>
+
+class QAction;
 
 namespace Tiled {
-
-class Tileset;
-
 namespace Internal {
 
-class TileAnimationDriver : public QAbstractAnimation
+class MainWindow;
+
+/**
+ * Manager of global actions.
+ */
+class ActionManager : public QObject
 {
     Q_OBJECT
 
 public:
-    explicit TileAnimationDriver(QObject *parent = nullptr);
+    static void registerAction(QAction *action, Id id);
 
-    int duration() const override;
+    static QAction *action(Id id);
 
 signals:
-    /**
-     * Emitted every time a logic update should be made. \a deltaTime is in
-     * milliseconds.
-     */
-    void update(int deltaTime);
-
-protected:
-    void updateCurrentTime(int currentTime) override;
-    void updateState(State newState, State oldState) override;
+    void actionAdded(Id id);
 
 private:
-    int mLastTime;
+    explicit ActionManager(QObject *parent = nullptr);
+    ~ActionManager();
+
+    friend class Tiled::Internal::MainWindow;   // creation
 };
 
 } // namespace Internal
 } // namespace Tiled
 
-#endif // TILED_INTERNAL_TILEANIMATIONDRIVER_H
+#endif // TILED_INTERNAL_ACTIONMANAGER_H
 
