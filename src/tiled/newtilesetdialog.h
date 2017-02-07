@@ -18,8 +18,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef NEWTILESETDIALOG_H
-#define NEWTILESETDIALOG_H
+#pragma once
 
 #include "tileset.h"
 #include "tilesetchanges.h"
@@ -81,6 +80,4 @@ private:
 
 } // namespace Internal
 } // namespace Tiled
-
-#endif // NEWTILESETDIALOG_H
 

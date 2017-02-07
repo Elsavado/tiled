@@ -26,8 +26,7 @@
  * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef MAPREADER_H
-#define MAPREADER_H
+#pragma once
 
 #include "tiled_global.h"
 #include "tileset.h"
@@ -122,6 +121,4 @@ private:
 };
 
 } // namespace Tiled
-
-#endif // MAPREADER_H
 

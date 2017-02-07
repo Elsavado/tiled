@@ -18,8 +18,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TILED_INTERNAL_CHANGETILEANIMATION_H
-#define TILED_INTERNAL_CHANGETILEANIMATION_H
+#pragma once
 
 #include "tile.h"
 
@@ -51,6 +50,4 @@ private:
 
 } // namespace Internal
 } // namespace Tiled
-
-#endif // TILED_INTERNAL_CHANGETILEANIMATION_H
 

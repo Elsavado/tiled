@@ -18,8 +18,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef TILED_INTERNAL_ADJUSTTILEINDEXES_H
-#define TILED_INTERNAL_ADJUSTTILEINDEXES_H
+#pragma once
 
 #include <QUndoCommand>
 
@@ -54,6 +53,4 @@ public:
 
 } // namespace Internal
 } // namespace Tiled
-
-#endif // TILED_INTERNAL_ADJUSTTILEINDEXES_H
 

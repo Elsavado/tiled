@@ -27,8 +27,7 @@
  * ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef IMAGELAYER_H
-#define IMAGELAYER_H
+#pragma once
 
 #include "tiled_global.h"
 
@@ -139,6 +138,4 @@ inline bool ImageLayer::loadFromImage(const QString &fileName)
 }
 
 } // namespace Tiled
-
-#endif // IMAGELAYER_H
 
