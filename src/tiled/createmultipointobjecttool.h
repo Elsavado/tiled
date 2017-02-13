@@ -34,7 +34,7 @@ public:
     CreateMultipointObjectTool(QObject *parent);
     ~CreateMultipointObjectTool();
 
-    void startNewMapObject(const QPointF &pos, ObjectGroup *objectGroup) override;
+    bool startNewMapObject(const QPointF &pos, ObjectGroup *objectGroup) override;
 
 protected:
     void mouseMovedWhileCreatingObject(const QPointF &pos,
