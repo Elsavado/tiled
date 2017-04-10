@@ -18,8 +18,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CHANGEMAPPROPERTY_H
-#define CHANGEMAPPROPERTY_H
+#pragma once
 
 #include "map.h"
 
@@ -125,6 +124,4 @@ private:
 
 } // namespace Internal
 } // namespace Tiled
-
-#endif // CHANGEMAPPROPERTY_H
 
