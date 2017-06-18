@@ -42,7 +42,6 @@ class TemplatesDock : public QDockWidget
 public:
     TemplatesDock(QWidget *parent = nullptr);
 
-
 private slots:
     void newTemplateGroup();
 
@@ -63,14 +62,7 @@ public:
     TemplatesView(QWidget *parent = nullptr);
 
     void applyTemplateGroups();
-    ObjectTemplateModel *objectTemplateModel();
-
-private:
-    ObjectTemplateModel *mObjectTemplateModel;
 };
-
-inline ObjectTemplateModel *TemplatesView::objectTemplateModel()
-{ return mObjectTemplateModel; }
 
 } // namespace Internal
 } // namespace Tiled
