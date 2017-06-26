@@ -20,6 +20,7 @@
  */
 
 #include "templatemanager.h"
+#include "templategroupformat.h"
 
 using namespace Tiled;
 
@@ -46,6 +47,16 @@ TemplateGroup *TemplateManager::findTemplateGroup(const QString &fileName)
     }
 
     return nullptr;
+}
+
+TemplateGroup *TemplateManager::loadTemplateGroup(const QString &fileName, QString *error)
+{
+    TemplateGroup *templateGroup = findTemplateGroup(fileName);
+
+    if (!templateGroup)
+        templateGroup = readTemplateGroup(fileName, error);
+
+    return templateGroup;
 }
 
 
