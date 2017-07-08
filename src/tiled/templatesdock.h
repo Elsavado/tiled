@@ -29,6 +29,8 @@ class QAbstractProxyModel;
 
 namespace Tiled {
 
+class ObjectTemplate;
+
 namespace Internal {
 
 class ObjectTemplateModel;
@@ -42,6 +44,9 @@ class TemplatesDock : public QDockWidget
 public:
     TemplatesDock(QWidget *parent = nullptr);
     ~TemplatesDock();
+
+signals:
+    void currentTemplateChanged(ObjectTemplate *objectTemplate);
 
 private slots:
     void newTemplateGroup();
@@ -63,6 +68,12 @@ public:
     TemplatesView(QWidget *parent = nullptr);
 
     void applyTemplateGroups();
+
+signals:
+    void currentTemplateChanged(ObjectTemplate *objectTemplate);
+
+private slots:
+    void onPressed(const QModelIndex &index);
 };
 
 } // namespace Internal
