@@ -1,5 +1,5 @@
 /*
- * eyevisibilitydelegate.h
+ * stampactions.h
  * Copyright 2017, Ketan Gupta <ketan19972010@gmail.com>
  *
  * This file is part of Tiled.
@@ -20,27 +20,38 @@
 
 #pragma once
 
-#include <QItemDelegate>
-#include <QIcon>
+#include <QObject>
+
+class QAction;
+class QToolBar;
 
 namespace Tiled {
 namespace Internal {
 
-/**
- * Delegate for drawing an eye icon in LayerView when the layer is visible.
- */
-class EyeVisibilityDelegate: public QItemDelegate
+class StampActions : public QObject
 {
-public:
-    explicit EyeVisibilityDelegate(QObject *parent = nullptr);
+    Q_OBJECT
 
-protected:
-    void drawCheck(QPainter *painter, const QStyleOptionViewItem &option,
-                   const QRect &rect, Qt::CheckState state) const override;
+public:
+    StampActions(QObject *parent = nullptr);
+    ~StampActions();
+
+    void languageChanged();
+
+    void populateToolBar(QToolBar *toolBar, bool isRandom);
+
+    QAction *random() const { return mRandom; }
+    QAction *flipHorizontal() const { return mFlipHorizontal; }
+    QAction *flipVertical() const { return mFlipVertical; }
+    QAction *rotateLeft() const { return mRotateLeft; }
+    QAction *rotateRight() const { return mRotateRight; }
 
 private:
-    QIcon mVisibleIcon;
-    QIcon mHiddenIcon;
+    QAction *mRandom;
+    QAction *mFlipHorizontal;
+    QAction *mFlipVertical;
+    QAction *mRotateLeft;
+    QAction *mRotateRight;
 };
 
 } // namespace Internal
