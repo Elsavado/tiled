@@ -184,3 +184,9 @@ void WangColorModel::setWangSet(WangSet *wangSet)
     endResetModel();
 }
 
+void WangColorModel::resetModel()
+{
+    beginResetModel();
+    endResetModel();
+}
+
