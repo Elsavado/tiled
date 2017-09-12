@@ -1,3 +1,7 @@
+.. raw:: html
+
+   <div class="new">New in Tiled 1.1</div>
+
 Using Wang Tiles
 ================
 
@@ -139,3 +143,4 @@ Standard Wang Sets
 
 Some typical Wang sets are `2-corner <http://www.cr31.co.uk/stagecast/wang/2corn.html>`__, `2-edge <http://www.cr31.co.uk/stagecast/wang/2edge.html>`__, and `blob <http://www.cr31.co.uk/stagecast/wang/blob.html>`__. Wang tiles in Tiled supports
 up to 15 edge and 15 corner colors in a single set.
+
