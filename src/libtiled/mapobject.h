@@ -514,3 +514,5 @@ inline void MapObject::markAsTemplateBase()
 Q_DECLARE_METATYPE(Qt::Alignment)
 #endif
 
+Q_DECLARE_METATYPE(Tiled::MapObject*)
+
