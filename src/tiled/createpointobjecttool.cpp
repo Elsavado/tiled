@@ -59,10 +59,3 @@ MapObject *CreatePointObjectTool::createNewMapObject()
     return newMapObject;
 }
 
-bool CreatePointObjectTool::startNewMapObject(const QPointF &pos, ObjectGroup *objectGroup)
-{
-    if (!CreateObjectTool::startNewMapObject(pos, objectGroup))
-        return false;
-    return true;
-}
-
