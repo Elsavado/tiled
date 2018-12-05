@@ -30,6 +30,11 @@ EditableTileLayer::EditableTileLayer(EditableMap *map,
 {
 }
 
+RegionValueType EditableTileLayer::region() const
+{
+    return RegionValueType(tileLayer()->region());
+}
+
 Cell EditableTileLayer::cellAt(int x, int y) const
 {
     return tileLayer()->cellAt(x, y);
