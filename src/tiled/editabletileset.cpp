@@ -20,6 +20,9 @@
 
 #include "editabletileset.h"
 
+#include "tilesetchanges.h"
+#include "tilesetdocument.h"
+
 namespace Tiled {
 namespace Internal {
 
@@ -28,6 +31,26 @@ EditableTileset::EditableTileset(TilesetDocument *tilesetDocument,
     : EditableAsset(parent)
     , mTilesetDocument(tilesetDocument)
 {
+}
+
+void EditableTileset::setName(const QString &name)
+{
+    push(new RenameTileset(mTilesetDocument, name));
+}
+
+void EditableTileset::setTileOffset(QPoint tileOffset)
+{
+    push(new ChangeTilesetTileOffset(mTilesetDocument, tileOffset));
+}
+
+void EditableTileset::setBackgroundColor(const QColor &color)
+{
+    push(new ChangeTilesetBackgroundColor(mTilesetDocument, color));
+}
+
+Tileset *EditableTileset::tileset() const
+{
+    return mTilesetDocument->tileset().data();
 }
 
 } // namespace Internal
