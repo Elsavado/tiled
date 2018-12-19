@@ -24,7 +24,6 @@
 #include <QUndoCommand>
 
 namespace Tiled {
-namespace Internal {
 
 class MapDocument;
 
@@ -49,6 +48,5 @@ private:
     QRegion mSelection;
 };
 
-} // namespace Internal
 } // namespace Tiled
 

@@ -27,8 +27,6 @@ namespace Tiled {
 class MapObject;
 class ObjectGroup;
 
-namespace Internal {
-
 class MapDocument;
 
 class MoveMapObjectToGroup : public QUndoCommand
@@ -49,6 +47,5 @@ private:
     int mOldIndex;
 };
 
-} // namespace Internal
 } // namespace Tiled
 
