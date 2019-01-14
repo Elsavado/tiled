@@ -18,8 +18,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef CAPTURESTAMPHELPER_H
-#define CAPTURESTAMPHELPER_H
+#pragma once
 
 #include "tilestamp.h"
 
@@ -48,6 +47,4 @@ private:
 };
 
 } // namespace Tiled
-
-#endif // CAPTURESTAMPHELPER_H
 
