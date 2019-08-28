@@ -20,8 +20,6 @@
 
 #pragma once
 
-#include "rangeset.h"
-
 #include <QDockWidget>
 
 class QListView;
