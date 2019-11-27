@@ -24,10 +24,7 @@
 #include <QTreeView>
 
 class QFileSystemModel;
-class QLabel;
 class QLineEdit;
-class QModelIndex;
-class QTreeView;
 
 namespace Tiled {
 
@@ -69,9 +66,10 @@ public:
      */
     QSize sizeHint() const override;
 
-    void mousePressEvent(QMouseEvent *event) override;
-
     QFileSystemModel *model() const { return mFileSystemModel; }
+
+protected:
+    void mousePressEvent(QMouseEvent *event) override;
 
 private:
     void onMapsDirectoryChanged();
