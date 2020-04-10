@@ -35,9 +35,9 @@ public:
 
     void addFolder(const QString &folder);
     void removeFolder(int index);
-    void refreshFolders();
-
     const QStringList &folders() const;
+
+    QString mExtensionsPath;
 
 private:
     QString mFileName;
