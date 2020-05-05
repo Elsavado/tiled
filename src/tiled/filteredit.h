@@ -26,12 +26,17 @@ namespace Tiled {
 
 class FilterEdit : public QLineEdit
 {
+    Q_OBJECT
+
 public:
     FilterEdit(QWidget *parent = nullptr);
 
     void setFilteredView(QWidget *view);
 
     bool event(QEvent *event) override;
+
+signals:
+    bool cleared();
 
 private:
     QWidget *mFilteredView = nullptr;
