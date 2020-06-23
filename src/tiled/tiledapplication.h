@@ -20,9 +20,13 @@
 
 #pragma once
 
+#include "projectmanager.h"
+
 #include <QtSingleApplication>
 
 namespace Tiled {
+
+class ProjectManager;
 
 class TiledApplication : public QtSingleApplication
 {
@@ -40,6 +44,8 @@ signals:
 
 private:
     void onMessageReceived(const QString &message);
+
+    ProjectManager mProjectManager;
 };
 
 } // namespace Tiled
