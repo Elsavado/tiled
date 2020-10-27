@@ -1537,3 +1537,5 @@ void MapDocument::createRenderer()
     }
 }
 
+#include "moc_mapdocument.cpp"
+
