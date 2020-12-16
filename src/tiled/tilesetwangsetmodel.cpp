@@ -194,3 +194,5 @@ void TilesetWangSetModel::emitWangSetChange(WangSet *wangSet)
     emit wangSetChanged(wangSet->tileset(), index.row());
 }
 
+#include "moc_tilesetwangsetmodel.cpp"
+

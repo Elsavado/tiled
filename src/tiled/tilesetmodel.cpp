@@ -240,3 +240,5 @@ void TilesetModel::refreshTileIds()
         mTileIds.append(tile->id());
 }
 
+#include "moc_tilesetmodel.cpp"
+

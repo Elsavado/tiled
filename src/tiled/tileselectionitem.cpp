@@ -112,3 +112,5 @@ void TileSelectionItem::updateBoundingRect()
     mBoundingRect.adjust(-1, -1, 1, 1);
 }
 
+#include "moc_tileselectionitem.cpp"
+

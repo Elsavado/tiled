@@ -1151,3 +1151,5 @@ void EditPolygonTool::updateHover(const QPointF &scenePos, QGraphicsSceneMouseEv
     mHoveredSegment = hoveredSegment;
 }
 
+#include "moc_editpolygontool.cpp"
+

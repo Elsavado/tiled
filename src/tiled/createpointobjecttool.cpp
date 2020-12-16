@@ -58,3 +58,5 @@ MapObject *CreatePointObjectTool::createNewMapObject()
     return newMapObject;
 }
 
+#include "moc_createpointobjecttool.cpp"
+

@@ -631,3 +631,5 @@ void CreatePolygonObjectTool::setHoveredHandle(PointHandle *handle)
         handle->setHighlighted(true);
 }
 
+#include "moc_createpolygonobjecttool.cpp"
+

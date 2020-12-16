@@ -1511,3 +1511,5 @@ QIcon TiledProxyStyle::standardIcon(QStyle::StandardPixmap standardIcon,
     }
 }
 
+#include "moc_tiledproxystyle.cpp"
+

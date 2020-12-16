@@ -158,3 +158,5 @@ void WangColorModel::emitDataChanged(WangColor *wangColor)
     emit dataChanged(i, i);
 }
 
+#include "moc_wangcolormodel.cpp"
+

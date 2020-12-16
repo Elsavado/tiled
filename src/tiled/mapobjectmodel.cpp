@@ -582,3 +582,5 @@ void MapObjectModel::emitDataChanged(const QList<MapObject *> &objects,
     }
 }
 
+#include "moc_mapobjectmodel.cpp"
+

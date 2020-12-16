@@ -86,3 +86,5 @@ void DonationDialog::maybeLater(QAction *action)
     close();
 }
 
+#include "moc_donationdialog.cpp"
+

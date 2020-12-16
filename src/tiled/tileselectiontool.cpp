@@ -168,3 +168,5 @@ void TileSelectionTool::clearSelection()
     }
 }
 
+#include "moc_tileselectiontool.cpp"
+

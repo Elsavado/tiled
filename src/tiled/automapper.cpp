@@ -1002,3 +1002,5 @@ void AutoMapper::cleanUpRuleMapLayers()
     mInputRules.clear();
 }
 
+#include "moc_automapper.cpp"
+

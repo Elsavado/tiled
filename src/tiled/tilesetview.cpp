@@ -1000,3 +1000,5 @@ TilesetView::WangBehavior TilesetView::wangBehaviorFromWangSetType(WangSet::Type
     }
 }
 
+#include "moc_tilesetview.cpp"
+

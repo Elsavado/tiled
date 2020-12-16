@@ -84,3 +84,5 @@ void CreateScalableObjectTool::mouseMovedWhileCreatingObject(const QPointF &pos,
     mNewMapObjectItem->syncWithMapObject();
 }
 
+#include "moc_createscalableobjecttool.cpp"
+

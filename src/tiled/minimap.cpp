@@ -315,3 +315,5 @@ QPointF MiniMap::mapToScene(QPointF p) const
                    p.y() * (mapRect.height() / mImageRect.height()) + mapRect.y());
 }
 
+#include "moc_minimap.cpp"
+

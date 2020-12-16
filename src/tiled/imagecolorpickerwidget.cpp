@@ -122,3 +122,5 @@ void ImageColorPickerWidget::resizeEvent(QResizeEvent *)
 #endif
 }
 
+#include "moc_imagecolorpickerwidget.cpp"
+

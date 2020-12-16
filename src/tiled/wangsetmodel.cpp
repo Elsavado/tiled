@@ -290,3 +290,5 @@ void WangSetModel::onWangSetRemoved(WangSet *wangSet)
     emit dataChanged(index, index);
 }
 
+#include "moc_wangsetmodel.cpp"
+

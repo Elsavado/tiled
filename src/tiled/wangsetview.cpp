@@ -125,3 +125,5 @@ void WangSetView::adjustScale()
 {
 }
 
+#include "moc_wangsetview.cpp"
+

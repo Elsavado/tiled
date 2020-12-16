@@ -290,3 +290,5 @@ void ClipboardManager::update()
     }
 }
 
+#include "moc_clipboardmanager.cpp"
+

@@ -67,3 +67,5 @@ MapObject *CreateTemplateTool::createNewMapObject()
     return newMapObject;
 }
 
+#include "moc_createtemplatetool.cpp"
+

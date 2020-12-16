@@ -84,3 +84,5 @@ MapObject *CreateTileObjectTool::createNewMapObject()
     return newMapObject;
 }
 
+#include "moc_createtileobjecttool.cpp"
+

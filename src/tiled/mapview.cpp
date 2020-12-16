@@ -545,3 +545,5 @@ void MapView::adjustCenterFromMousePosition(QPoint mousePos)
     QGraphicsView::centerOn(mLastMouseScenePos + diff);
 }
 
+#include "moc_mapview.cpp"
+

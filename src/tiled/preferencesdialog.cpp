@@ -236,3 +236,5 @@ void PreferencesDialog::styleComboChanged()
     mUi->selectionColorLabel->setEnabled(!systemStyle);
 }
 
+#include "moc_preferencesdialog.cpp"
+

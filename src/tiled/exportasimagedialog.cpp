@@ -244,3 +244,5 @@ void ExportAsImageDialog::updateAcceptEnabled()
     saveButton->setEnabled(!mUi->fileNameEdit->text().isEmpty());
 }
 
+#include "moc_exportasimagedialog.cpp"
+

@@ -69,3 +69,5 @@ void UndoDock::retranslateUi()
     mUndoView->setEmptyLabel(tr("<empty>"));
 }
 
+#include "moc_undodock.cpp"
+

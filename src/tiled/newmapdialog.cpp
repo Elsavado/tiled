@@ -227,3 +227,5 @@ void NewMapDialog::updateWidgets(bool checked)
     mUi->widthLabel->setEnabled(checked);
 }
 
+#include "moc_newmapdialog.cpp"
+

@@ -99,3 +99,5 @@ void ResizeDialog::updateOffsetBounds(const QRect &bounds)
     mUi->offsetYSpinBox->setRange(bounds.top(), bounds.bottom());
 }
 
+#include "moc_resizedialog.cpp"
+

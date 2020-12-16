@@ -85,3 +85,5 @@ void TiledApplication::onMessageReceived(const QString &message)
         emit fileOpenRequest(file.toString());
 }
 
+#include "moc_tiledapplication.cpp"
+

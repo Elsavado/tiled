@@ -246,3 +246,5 @@ void ResizeHelper::recalculateMinMaxOffset()
     }
 }
 
+#include "moc_resizehelper.cpp"
+

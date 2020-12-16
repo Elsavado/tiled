@@ -54,3 +54,5 @@ MapObject *CreateRectangleObjectTool::createNewMapObject()
     return newMapObject;
 }
 
+#include "moc_createrectangleobjecttool.cpp"
+

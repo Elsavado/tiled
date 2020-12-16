@@ -134,3 +134,5 @@ void CommandTreeView::removeSelectedCommands()
     model()->removeRows(indices);
 }
 
+#include "moc_commanddialog.cpp"
+

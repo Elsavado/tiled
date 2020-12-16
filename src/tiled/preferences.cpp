@@ -740,3 +740,5 @@ void Preferences::objectTypesFileChangedOnDisk()
         setObjectTypes(objectTypes);
 }
 
+#include "moc_preferences.cpp"
+

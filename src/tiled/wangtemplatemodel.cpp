@@ -125,3 +125,5 @@ void WangTemplateModel::wangSetChanged()
     endResetModel();
 }
 
+#include "moc_wangtemplatemodel.cpp"
+

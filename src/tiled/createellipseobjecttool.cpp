@@ -55,3 +55,5 @@ MapObject *CreateEllipseObjectTool::createNewMapObject()
     return newMapObject;
 }
 
+#include "moc_createellipseobjecttool.cpp"
+

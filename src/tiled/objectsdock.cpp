@@ -228,3 +228,5 @@ void ObjectsDock::documentAboutToClose(Document *document)
         mObjectsView->clearExpandedLayers(mapDocument);
 }
 
+#include "moc_objectsdock.cpp"
+

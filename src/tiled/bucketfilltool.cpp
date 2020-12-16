@@ -225,3 +225,5 @@ void BucketFillTool::clearConnections(MapDocument *mapDocument)
                this, &BucketFillTool::clearOverlay);
 }
 
+#include "moc_bucketfilltool.cpp"
+

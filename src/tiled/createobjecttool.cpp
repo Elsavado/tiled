@@ -370,3 +370,5 @@ void CreateObjectTool::mouseMovedWhileCreatingObject(const QPointF &pos, Qt::Key
     mNewMapObjectItem->syncWithMapObject();
 }
 
+#include "moc_createobjecttool.cpp"
+

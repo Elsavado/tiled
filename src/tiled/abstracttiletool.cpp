@@ -278,3 +278,5 @@ void AbstractTileTool::setBrushVisible(bool visible)
     updateBrushVisibility();
 }
 
+#include "moc_abstracttiletool.cpp"
+

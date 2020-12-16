@@ -319,3 +319,5 @@ void ToolManager::setSelectedTool(AbstractTool *tool)
     }
 }
 
+#include "moc_toolmanager.cpp"
+

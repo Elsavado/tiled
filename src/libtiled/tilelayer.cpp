@@ -864,3 +864,5 @@ TileLayer *TileLayer::initializeClone(TileLayer *clone) const
     return clone;
 }
 
+#include "moc_tilelayer.cpp"
+

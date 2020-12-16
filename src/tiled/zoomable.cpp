@@ -231,3 +231,5 @@ void Zoomable::syncComboBox()
     mComboBox->setEditText(scaleToString(mScale));
 }
 
+#include "moc_zoomable.cpp"
+

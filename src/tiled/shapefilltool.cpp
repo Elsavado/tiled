@@ -180,3 +180,5 @@ void ShapeFillTool::updateFillOverlay()
     }
 }
 
+#include "moc_shapefilltool.cpp"
+

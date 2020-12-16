@@ -618,3 +618,5 @@ void LayerModel::documentChanged(const ChangeEvent &change)
     }
 }
 
+#include "moc_layermodel.cpp"
+

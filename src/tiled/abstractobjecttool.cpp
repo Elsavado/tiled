@@ -631,3 +631,5 @@ void AbstractObjectTool::showContextMenu(MapObject *clickedObject,
     }
 }
 
+#include "moc_abstractobjecttool.cpp"
+
