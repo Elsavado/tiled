@@ -33,7 +33,7 @@ class TilesetDocument;
 /**
  * A command that changes the location of a tile on the tileset.
  */
-class RelocateTile : public QUndoCommand
+class RelocateTiles : public QUndoCommand
 {
 public:
     /**
@@ -43,20 +43,18 @@ public:
      * @param tile            the source tile
      * @param location        the target location
      */
-    RelocateTile(TilesetDocument *tilesetDocument,
-                 Tile *tile,
-                 int location);
+    RelocateTiles(TilesetDocument *tilesetDocument,
+                  const QList<Tile *> &tiles,
+                  int location);
 
-    void undo() { relocate(mTile, mPrevLocation); }
-    void redo() { relocate(mTile, mLocation); }
+    void undo();
+    void redo();
 
 private:
-    void relocate(Tile *tile, int location);
-
     TilesetDocument * const mTilesetDocument;
-    Tile * const mTile;
+    const QList<Tile *> mTiles;
     const int mLocation;
-    const int mPrevLocation;
+    QList<int> mPrevLocations;
 };
 
 } // namespace Tiled

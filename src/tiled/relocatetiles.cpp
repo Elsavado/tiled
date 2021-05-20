@@ -18,7 +18,7 @@
  * this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "relocatetile.h"
+#include "relocatetiles.h"
 
 #include "changeevents.h"
 #include "tilesetdocument.h"
@@ -27,21 +27,30 @@
 
 namespace Tiled {
 
-RelocateTile::RelocateTile(TilesetDocument *tilesetDocument,
-                           Tile *tile,
-                           int location)
+RelocateTiles::RelocateTiles(TilesetDocument *tilesetDocument,
+                             const QList<Tile *> &tiles,
+                             int location)
     : QUndoCommand(QCoreApplication::translate("Undo Commands",
                                                "Relocate Tile"))
     , mTilesetDocument(tilesetDocument)
-    , mTile(tile)
+    , mTiles(tiles)
     , mLocation(location)
-    , mPrevLocation(tilesetDocument->tileset()->findTileLocation(tile))
 {
 }
 
-void RelocateTile::relocate(Tile *tile, int location)
+void RelocateTiles::undo()
 {
-    mTilesetDocument->relocateTile(tile, location);
+    for (int i = mTiles.size() - 1; i >= 0; --i) {
+        Tile *tile = mTiles.at(i);
+        int prevLocation = mPrevLocations.at(i);
+
+        mTilesetDocument->relocateTiles({ tile }, prevLocation);
+    }
+}
+
+void RelocateTiles::redo()
+{
+    mPrevLocations = mTilesetDocument->relocateTiles(mTiles, mLocation);
 }
 
 } // namespace Tiled
