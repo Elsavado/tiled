@@ -21,12 +21,13 @@
 #pragma once
 
 #include "projectmanager.h"
+#include "tilededitor_global.h"
 
 #include <QtSingleApplication>
 
 namespace Tiled {
 
-class TiledApplication : public QtSingleApplication
+class TILED_EDITOR_EXPORT TiledApplication : public QtSingleApplication
 {
     Q_OBJECT
 
