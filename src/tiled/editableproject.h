@@ -21,13 +21,16 @@
 
 #pragma once
 
+#include "editableasset.h"
 #include "project.h"
 
 #include <QObject>
 
 namespace Tiled {
 
-class EditableProject : public QObject
+class ProjectDocument;
+
+class EditableProject final : public EditableAsset
 {
     Q_OBJECT
 
@@ -37,16 +40,23 @@ class EditableProject : public QObject
     Q_PROPERTY(QStringList folders READ folders)
 
 public:
-    EditableProject(Project *project, QObject *parent = nullptr);
+    EditableProject(ProjectDocument *projectDocument, QObject *parent = nullptr);
 
+    bool isReadOnly() const override;
     QString extensionsPath() const;
     QString automappingRulesFile() const;
     QString fileName() const;
     QStringList folders() const;
 
-private:
-    Project *mProject;
+    Project *project() const;
+
+    QSharedPointer<Document> createDocument() override;
 };
+
+inline Project *EditableProject::project() const
+{
+    return static_cast<Project*>(object());
+}
 
 } // namespace Tiled
 
