@@ -196,6 +196,3 @@ TILEDSHARED_EXPORT void initializeMetatypes();
 
 } // namespace Tiled
 
-Q_DECLARE_METATYPE(Tiled::FilePath)
-Q_DECLARE_METATYPE(Tiled::ObjectRef)
-

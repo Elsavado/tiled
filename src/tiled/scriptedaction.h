@@ -69,5 +69,3 @@ inline QString ScriptedAction::iconFileName() const
 
 } // namespace Tiled
 
-Q_DECLARE_METATYPE(Tiled::ScriptedAction*)
-

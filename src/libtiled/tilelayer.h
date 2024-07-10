@@ -665,5 +665,3 @@ using SharedTileLayer = QSharedPointer<TileLayer>;
 
 } // namespace Tiled
 
-Q_DECLARE_METATYPE(Tiled::Cell)
-
